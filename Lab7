@@ -1,0 +1,150 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <time.h>
+#include <locale.h>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
+
+double calculate_circumference(double side) {
+    double diameter = side * sqrt(2.0);
+    return M_PI * diameter;
+}
+
+double calculate_area(double side) {
+    double radius = (side * sqrt(2.0)) / 2.0;
+    return M_PI * pow(radius, 2);
+}
+
+
+void initialize_array(int arr[], int size) {
+    for (int i = 0; i < size; i++) {
+        arr[i] = (rand() % 201) - 100;
+    }
+}
+
+void print_array(int arr[], int size) {
+    printf("Масив: ");
+    for (int i = 0; i < size; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+int sum_odd_indices(int arr[], int size) {
+    int sum = 0;
+    for (int i = 1; i < size; i += 2) {
+        sum += arr[i];
+    }
+    return sum;
+}
+
+int sum_between_positives(int arr[], int size) {
+    int first_pos_idx = -1;
+    int second_pos_idx = -1;
+    int sum = 0;
+
+    for (int i = 0; i < size; i++) {
+        if (arr[i] > 0) {
+            if (first_pos_idx == -1) {
+                first_pos_idx = i;
+            }
+            else {
+                second_pos_idx = i;
+                break;
+            }
+        }
+    }
+
+    if (first_pos_idx != -1 && second_pos_idx != -1) {
+        for (int i = first_pos_idx + 1; i < second_pos_idx; i++) {
+            sum += arr[i];
+        }
+    }
+    else {
+        printf("\n(Попередження: Не знайдено двох додатних елементiв для розрахунку суми)\n");
+    }
+    return sum;
+}
+
+int main() {
+    setlocale(LC_ALL, "uk_UA.UTF-8");
+    srand(time(NULL));
+    int choice;
+
+    do {
+        printf("\n--- Виберiть завдання ---\n");
+        printf("1. Розрахунки для квадрата (Завдання 1)\n");
+        printf("2. Робота з масивом (Завдання 2)\n");
+        printf("0. Вихiд\n");
+        printf("Ваш вибiр: ");
+
+        if (scanf_s("%d", &choice) != 1) {
+            printf("Помилка! Будь ласка, введiть число, а не букву.\n");
+
+            while (getchar() != '\n');
+
+            continue;
+        }
+
+        switch (choice) {
+        case 1: {
+            double side;
+            printf("Користувач будь ласка введiть довжину сторони квадрата: ");
+
+            if (scanf_s("%lf", &side) != 1) {
+                printf("Помилка: потрiбно ввести число.\n");
+                while (getchar() != '\n');
+            }
+            else if (side <= 0) {
+                printf("Помилка: введiть коректне позитивне число.\n");
+            }
+            else {
+                double circumference = calculate_circumference(side);
+                double area = calculate_area(side);
+                printf("\n--- Результати ---\n");
+                printf("Сторона квадрата: %.2f\n", side);
+                printf("Довжина описаного кола: %.4f\n", circumference);
+                printf("Площа описаного круга: %.4f\n", area);
+            }
+            break;
+        }
+        case 2: {
+            int n;
+            printf("Введiть розмiр масиву: ");
+            if (scanf_s("%d", &n) != 1) {
+                printf("Помилка: введiть цiле число.\n");
+                while (getchar() != '\n');
+            }
+            else if (n <= 0) {
+                printf("Помилка введення.\n");
+            }
+            else {
+                int* array = (int*)malloc(n * sizeof(int));
+                initialize_array(array, n);
+                print_array(array, n);
+
+                int sum1 = sum_odd_indices(array, n);
+                int sum2 = sum_between_positives(array, n);
+
+                printf("\n--- Результати ---\n");
+                printf("1) Сума елементiв з непарними номерами (iндексами): %d\n", sum1);
+                printf("2) Сума елементiв мiж 1-м та 2-м додатними: %d\n", sum2);
+
+                free(array);
+            }
+            break;
+        }
+        case 0:
+            printf("Вихiд з програми.\n");
+            break;
+        default:
+            printf("Невiрний вибiр. Спробуйте ще раз.\n");
+        }
+    } while (choice != 0);
+
+    return 0;
+}
