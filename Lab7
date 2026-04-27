@@ -8,6 +8,7 @@
 #define M_PI 3.14159265358979323846
 #endif
 
+#define MAX_SIZE 100
 
 double calculate_circumference(double side) {
     double diameter = side * sqrt(2.0);
@@ -18,7 +19,6 @@ double calculate_area(double side) {
     double radius = (side * sqrt(2.0)) / 2.0;
     return M_PI * pow(radius, 2);
 }
-
 
 void initialize_array(int arr[], int size) {
     for (int i = 0; i < size; i++) {
@@ -84,9 +84,7 @@ int main() {
 
         if (scanf_s("%d", &choice) != 1) {
             printf("Помилка! Будь ласка, введiть число, а не букву.\n");
-
             while (getchar() != '\n');
-
             continue;
         }
 
@@ -114,16 +112,19 @@ int main() {
         }
         case 2: {
             int n;
-            printf("Введiть розмiр масиву: ");
+
+            int array[MAX_SIZE];
+
+            printf("Введiть розмiр масиву:", MAX_SIZE);
             if (scanf_s("%d", &n) != 1) {
                 printf("Помилка: введiть цiле число.\n");
                 while (getchar() != '\n');
             }
-            else if (n <= 0) {
-                printf("Помилка введення.\n");
+            else if (n <= 0 || n > MAX_SIZE) {
+                printf("Помилка: розмiр повинен бути в межах вiд 1 до %d.\n", MAX_SIZE);
             }
             else {
-                int* array = (int*)malloc(n * sizeof(int));
+
                 initialize_array(array, n);
                 print_array(array, n);
 
@@ -134,7 +135,6 @@ int main() {
                 printf("1) Сума елементiв з непарними номерами (iндексами): %d\n", sum1);
                 printf("2) Сума елементiв мiж 1-м та 2-м додатними: %d\n", sum2);
 
-                free(array);
             }
             break;
         }
